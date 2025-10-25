@@ -12,7 +12,7 @@ public class AuthResult
     public string? Message { get; set; }
     public List<string> Errors { get; set; } = new();
 
-    public static AuthResult Success(string accessToken, string refreshToken, User user)
+    public static AuthResult Success(string accessToken, string refreshToken, UserEntity user)
     {
         return new AuthResult
         {

@@ -1,4 +1,6 @@
 using FinanceGate.Application.Interfaces.Authentication;
+using FinanceGate.Application.Interfaces.User;
+using FinanceGate.Infrastructure.Data.Repositories;
 using FinanceGate.Infrastructure.Services.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +17,10 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddSingleton<IPermissionService, PermissionService>();
         services.AddSingleton<IRoleValidator, RoleValidator>();
+
+        // Repositories
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserCompanyRepository, UserCompanyRepository>();
 
         return services;
     }

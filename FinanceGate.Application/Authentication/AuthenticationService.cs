@@ -1,4 +1,6 @@
 using System.Security.Cryptography;
+using FinanceGate.Application.DTOs.Request;
+using FinanceGate.Application.DTOs.Response;
 using FinanceGate.Application.Interfaces.Authentication;
 using FinanceGate.Application.Interfaces.User;
 using FinanceGate.Core.Entities;
@@ -108,7 +110,7 @@ public class AuthenticationService : IAuthenticationService
             }
 
             // Create new user
-            var user = new User
+            var user = new UserEntity
             {
                 Id = Guid.NewGuid(),
                 Email = request.Email,
@@ -296,7 +298,7 @@ public class AuthenticationService : IAuthenticationService
 
     public async Task<bool> ChangePasswordAsync(
         Guid userId,
-        ChangePasswordRequest request,
+        ResetPasswordRequest request,
         CancellationToken cancellationToken = default
     )
     {
@@ -306,7 +308,7 @@ public class AuthenticationService : IAuthenticationService
             if (user == null)
                 return false;
 
-            if (!_passwordHasher.Verify(request.CurrentPassword, user.PasswordHash))
+            if (!_passwordHasher.Verify(request.ConfirmPassword, user.PasswordHash))
             {
                 _logger.LogWarning("Invalid current password for user: {UserId}", userId);
                 return false;

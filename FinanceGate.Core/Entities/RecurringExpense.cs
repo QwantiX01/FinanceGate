@@ -1,14 +1,15 @@
-﻿namespace FinanceGate.Core.Entities;
+﻿using FinanceGate.Core.Enums;
+
+namespace FinanceGate.Core.Entities;
 
 /// <summary>
-/// RecurringExpense entity
+/// A recurring expense (e.g., monthly subscription)
 /// </summary>
-public class RecurringExpense
+public class RecurringExpense : Expense
 {
-    public Guid Id { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
-    public bool IsDeleted { get; set; }
-    
-    // TODO: Add specific properties
+    public RecurrencePattern Recurrence { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime? EndDate { get; set; }
+    public DateTime? NextDueDate { get; set; }
+    public bool IsActive { get; set; } = true;
 }

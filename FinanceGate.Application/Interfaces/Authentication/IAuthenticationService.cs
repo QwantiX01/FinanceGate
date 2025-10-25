@@ -1,6 +1,5 @@
 ﻿using FinanceGate.Application.DTOs.Request;
 using FinanceGate.Application.DTOs.Response;
-using FinanceGate.Core.Entities;
 
 namespace FinanceGate.Application.Interfaces.Authentication;
 
@@ -65,7 +64,7 @@ public interface IAuthenticationService
     /// </summary>
     Task<bool> ChangePasswordAsync(
         Guid userId,
-        ChangePasswordRequest request,
+        ResetPasswordRequest request,
         CancellationToken cancellationToken = default
     );
 

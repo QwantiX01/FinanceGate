@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using FinanceGate.Core.Entities;
 using FinanceGate.Core.Enums;
 
 namespace FinanceGate.Application.Interfaces.Authentication;
@@ -11,12 +12,12 @@ public interface IJwtTokenService
     /// <summary>
     /// Generates access token for user
     /// </summary>
-    string GenerateAccessToken(User user);
+    string GenerateAccessToken(UserEntity user);
 
     /// <summary>
     /// Generates access token with specific claims
     /// </summary>
-    string GenerateAccessToken(User user, Guid? companyId, UserRole? role);
+    string GenerateAccessToken(UserEntity user, Guid? companyId, UserRole? role);
 
     /// <summary>
     /// Generates refresh token

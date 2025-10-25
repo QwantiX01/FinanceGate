@@ -1,14 +1,11 @@
 ﻿namespace FinanceGate.Core.Entities;
 
 /// <summary>
-/// CapitalExpense entity
+/// A capital expense (asset) requiring amortization
 /// </summary>
-public class CapitalExpense
+public class CapitalExpense : Expense
 {
-    public Guid Id { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? UpdatedAt { get; set; }
-    public bool IsDeleted { get; set; }
-    
-    // TODO: Add specific properties
+    public decimal? SalvageValue { get; set; }
+    public int AmortizationPeriodMonths { get; set; }
+    public DateTime AmortizationStartDate { get; set; }
 }
