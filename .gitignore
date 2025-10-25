@@ -38,3 +38,5 @@ appsettings.Development.json
 *.db-shm
 *.db-wal
 uploads/
+
+.fake
